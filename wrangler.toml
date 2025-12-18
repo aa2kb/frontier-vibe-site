@@ -1,0 +1,7 @@
+name = "frontier-vibe-site"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+account_id = "641f294e3d3bae9eb1dad342fae4a00d"
+
+# First deploy without routes, then we'll add the custom domain via dashboard
+# or using wrangler domains command
