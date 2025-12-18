@@ -1442,27 +1442,27 @@ const HTML_CONTENT = `<!doctype html>
 `;
 
 export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const hostname = url.hostname;
-    
-    // Redirect www to apex domain
-    if (hostname.startsWith('www.')) {
-      const apexDomain = hostname.replace('www.', '');
-      return Response.redirect(`https://${apexDomain}${url.pathname}${url.search}`, 301);
-    }
-    
-    // Serve index.html for root path and paths without .html extension
-    if (url.pathname === '/' || url.pathname === '/index') {
-      return new Response(HTML_CONTENT, {
-        headers: {
-          'Content-Type': 'text/html;charset=UTF-8',
-          'Cache-Control': 'public, max-age=3600',
-        },
-      });
-    }
-    
-    // 404 for other paths
-    return new Response('Not Found', { status: 404 });
-  },
+    async fetch(request, env, ctx) {
+        const url = new URL(request.url);
+        const hostname = url.hostname;
+
+        // Redirect www to apex domain
+        if (hostname.startsWith('www.')) {
+            const apexDomain = hostname.replace('www.', '');
+            return Response.redirect(`https://${apexDomain}${url.pathname}${url.search}`, 301);
+        }
+
+        // Serve index.html for root path and paths without .html extension
+        if (url.pathname === '/' || url.pathname === '/index') {
+            return new Response(HTML_CONTENT, {
+                headers: {
+                    'Content-Type': 'text/html;charset=UTF-8',
+                    'Cache-Control': 'public, max-age=3600',
+                },
+            });
+        }
+
+        // 404 for other paths
+        return new Response('Not Found', { status: 404 });
+    },
 };
